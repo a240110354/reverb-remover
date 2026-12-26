@@ -1,0 +1,185 @@
+{
+  "title": "Reverb Remover – Remove Reverb from Audio Online, Free",
+  "description": "Remove reverb from a recording in your browser and download the full file free — no account, no upload. Live A/B preview, WAV or MP3 export.",
+  "h1": "Reverb Remover",
+  "heroText": "Remove reverb from a recording without a studio session: this free tool cleans room echo out of podcast audio, interviews and voiceover right in your browser, and hands you the finished file — no account, no upload. Files up to 3 minutes export in full as WAV or MP3, with a live before and after while you set the strength.",
+  "ctas": [
+    {
+      "label": "See free and paid limits",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to remove reverb in three steps",
+      "body": "Upload a recording, set the strength by ear, export the whole file. Every step happens on your own device.",
+      "steps": [
+        {
+          "title": "Drop in your file",
+          "body": "Add the recording you need back — an interview, a voice take, a podcast segment. Processing starts immediately on your device; nothing is uploaded while it runs, so you never wait for a queue you cannot see."
+        },
+        {
+          "title": "Set the strength by ear",
+          "body": "Drag the strength control and the result updates live: your dry vocal on one side, the original room echo on the other. The A/B before and after plays at every setting, so you stop at the point where speech sounds clear and the voice still sounds like itself."
+        },
+        {
+          "title": "Export the whole file",
+          "body": "Download the full cleaned recording as WAV or MP3 — not a preview clip, the entire file. There is no sign-up step in the way of the download."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people fix with it",
+      "body": "The job is always the same: a recording that is hard to redo, and a room that got in the way.",
+      "items": [
+        {
+          "title": "Podcast audio",
+          "body": "Rescue an episode recorded in a bare or echoey room so listeners hear the voices, not the space. Clean speech keeps attention through a long episode and sounds consistent between hosts."
+        },
+        {
+          "title": "Interview recordings",
+          "body": "Bring back a field interview you cannot repeat: answers come back clear enough to quote on air or in print, even when the only quiet spot was a stairwell."
+        },
+        {
+          "title": "Voiceover and video",
+          "body": "Strip the room out of narration recorded away from a studio so it sits beside studio takes in the same edit without a jump in sound."
+        },
+        {
+          "title": "Speech intelligibility",
+          "body": "Lecture captures, meeting recordings and dictation become easier to follow when smeared consonants and lost word endings return, which matters for accessibility too."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What it can and can't fix",
+      "body": "Honest limits, so you know what to expect before you spend time on a file.",
+      "items": [
+        {
+          "title": "Free tier limits",
+          "body": "The free tier handles files up to 3 minutes, 20 files a month. Beyond that you need a paid plan, which buys longer files and batch work — not a different algorithm."
+        },
+        {
+          "title": "Echo, not background noise",
+          "body": "The algorithm targets the room's reverb tail and early reflections, not hiss, hum or traffic noise. A noisy-but-dry recording comes back noisy-but-dry."
+        },
+        {
+          "title": "Severe reverb",
+          "body": "A take from a large hall carries energy no algorithm can fully recover; expect clearly better, not studio-perfect. If a result disappoints, [tell us](/contact/) what you heard and we will look at it."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before you start",
+      "body": "The four things people ask before trusting a file to this tool, answered plainly."
+    },
+    {
+      "id": "start-now",
+      "title": "Ready when you are",
+      "body": "The tool at the top of this page is live and free to try — [start with your own file](/) and judge the result with your own ears."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my recording uploaded to a server?",
+      "answer": "No. The dereverbing runs entirely in your browser and the audio never leaves your device. An account exists only for people who need longer files and batch work, and even then processing stays local. Read the [privacy policy](/privacy/) for the full picture."
+    },
+    {
+      "question": "What is the difference between echo and reverb?",
+      "answer": "Reverb is the dense tail a room adds after every syllable; an echo is a distinct, delayed repeat, typical of large empty spaces. Both smear speech. This tool reduces the room's contribution — the reverb tail and early reflections — so words regain their edges."
+    },
+    {
+      "question": "Why does the voice sound slightly thinner at high strength?",
+      "answer": "Dereverb trades some of the room's brightness for clarity. A very reverberant source needs a strong setting, which can thin the voice slightly. Try a lower strength and accept a little remaining room, or re-record closer to the microphone if you can."
+    },
+    {
+      "question": "Can I use the cleaned files commercially?",
+      "answer": "Free and Creator exports are for your own projects. The Studio plan adds commercial-use terms suited to client work. [Compare the plans](/pricing/) to see which fits how you publish."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Reverb Remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "15.00",
+            "priceCurrency": "USD",
+            "description": "per month"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my recording uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The dereverbing runs entirely in your browser and the audio never leaves your device. An account exists only for people who need longer files and batch work, and even then processing stays local."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between echo and reverb?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reverb is the dense tail a room adds after every syllable; an echo is a distinct, delayed repeat. Both smear speech. This tool reduces the room's contribution — the reverb tail and early reflections — so words regain their edges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the voice sound slightly thinner at high strength?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dereverb trades some of the room's brightness for clarity. A very reverberant source needs a strong setting, which can thin the voice slightly. Try a lower strength and accept a little remaining room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the cleaned files commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free and Creator exports are for your own projects. The Studio plan adds commercial-use terms suited to client work."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Reverb Remover",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  }
+}

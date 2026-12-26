@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/row-max-file.svg",
+    "/images/entities/row-files.svg",
+    "/images/entities/row-batch.svg",
+    "/images/entities/row-presets.svg",
+    "/images/entities/row-commercial.svg",
+    "/images/entities/plan-creator.svg",
+    "/images/entities/plan-studio.svg"
+  ],
+  "missing": []
+}

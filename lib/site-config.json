@@ -1,0 +1,1148 @@
+{
+  "title": "Reverb Remover",
+  "description": "Remove reverb from audio in your browser. No sign-up, no upload – your file stays on your device. Compare before and after, then download the full result for free.",
+  "brandName": "Reverb Remover",
+  "domain": "reverb-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Reverb Remover – Remove Reverb from Audio Online, Free",
+      "description": "Remove reverb from a recording in your browser and download the full file free — no account, no upload. Live A/B preview, WAV or MP3 export.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8996a55107e7a02334817328ae6e180bdc9fdb1feedc17ee2e51f0d3a994eb7b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:22c5bbdf8741f34151062397c28cad9326f8a21b03a161315a34524134e0ee1b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Reverb Remover Pricing & Plans",
+      "description": "Free tier with full 3-minute exports; Creator at $7/mo for 30-minute files and batch; Studio at $15/mo with 2-hour files and commercial terms.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "22fbdb6fc5f47be7505946f711b9098f3a81560c090f59fb24416ce851951c49",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:1f489003c7242200f139c3e274d541f8eed9cbf289d8b70b96073a4eb372eb29",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Reverb Remover",
+      "description": "Write to Reverb Remover about a result that looks wrong, a missing feature, a billing question or a privacy request. Every message reaches the owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d35940069b8a05764f964ebd6bdaa82095960ecfa2a949ee136053559c04d54e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:12196b9b138bee0fae90b7e93862b2d6d9328a818dfea8bb0eb071af6b6ef752",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy",
+      "description": "How Reverb Remover handles your audio and account: recordings never leave your browser; only your account email and payment records exist anywhere.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b419f427634fa7022e449bda9ec9f6b2482904d7a0de41b72aa751157b61c9bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:338ebe94a454c58614375e0967e6c5027541a43314685a8d64d6b1eb30b1e516",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service",
+      "description": "The terms for using Reverb Remover: acceptable use, the warranty boundary, liability, subscription cancellation, and who runs this independent site.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5d93de8ad1cec9a2cbfd3ba0eea281fd68e1624955e4b4fa197eb418b4f5c1e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a3ede8047f8836bab0eb76aad57803e62ae35e772b6fed7ce88bccced0f0cffa",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Reverb Remover",
+      "description": "How Reverb Remover uses cookies and local browser storage, what it never stores, and how to control or delete cookies in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Reverb Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f1c8b1f17184b878397fd1c780905a4f125fad3b86420e3c8e07bfb2ba7908f9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d4d00d45f41f5cd67bb6e4896e3f5cdcad93dfe5f758e87f2e371bfc20631a7e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Reverb Remover",
+      "description": "When Reverb Remover refunds a Creator or Studio plan, how to request a refund, and how cancelling affects your plan and your files.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Reverb Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c8a8bfb7e40548c2ad1477699a16254bb159f162cb6af92414e3e34772883eab",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4094c94e04101cc387db240261ebc8db0af2b4912223db8bc84db637d0bee647",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#eceff0",
+    "surface": "#fbfcfc",
+    "text": "#182220",
+    "accent": "#566310",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "tool-first deck: one bounded white tool card fills the first",
+    "navigationModel": "one header row — mark and wordmark left, Home / Pricing / Co",
+    "heroComposition": "one compact line reading as the tool's title, then the tool",
+    "radiusFamily": "12px on frames, cards and the tool deck; 8px on controls (an",
+    "buttonGeometry": "filled flat rectangles 48px tall, 8px radius; the olive fill",
+    "surfaceTreatment": "cards and the tool deck are white fills one tone above the s",
+    "backgroundTexture": "none: flat stone-grey ground; the only drawn texture is the",
+    "dataDisplay": "comparisons as real tables with grouped rows; the tool's aud",
+    "iconLanguage": "thin 1.75px drawn marks from the audio bench: play triangle,",
+    "sectionSequence": [
+      "headline-tool-loop",
+      "how-it-works-with-its-figure",
+      "use-cases",
+      "limitations",
+      "faq",
+      "closing-action-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the dry line draws in over the wet line when a result arrive",
+      "a playhead sweep marks playback",
+      "processing shows a named stage, one progress bar and ticking"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#eceff0",
+      "surface": "#fbfcfc",
+      "text": "#182220",
+      "accent": "#566310",
+      "secondary": "#1d3a36",
+      "gradient": {
+        "angle": 180,
+        "from": "#daded5",
+        "to": "#bfc5ad"
+      },
+      "font": "'Public Sans', -apple-system, 'Segoe UI', sans-serif",
+      "headingFont": "'Gabarito', 'Public Sans', -apple-system, 'Segoe UI', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "One compact title line only — no badge row, no second paragr",
+      "primaryButton": "Olive #566310 fill, off-white #fbfcfc 600-weight label, 48px",
+      "faq": "Questions open to answers, one style site-wide, 44px click t",
+      "playControl": "One Play/Pause toggle: while playing its icon, label and ari",
+      "slider": "6px #c9cfcc track against the white deck, 22px olive #566310",
+      "notReadyPrimary": "Same shape, same hue family, fill fades to #b9c48f with dark",
+      "select": "Same family as the text input: white fill, 1px #9aa5a2 edge,",
+      "secondaryButton": "No fill, underlined text link in deep ink-teal #1d3a36, 44px",
+      "textInput": "White #fbfcfc fill, 1px #9aa5a2 edge (3:1+ against the deck)",
+      "uploadArea": "White lining, 2px dashed #1d3a36 edge, 12px radius, at least"
+    },
+    "aestheticDirection": "dry line",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.1
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear the room leave.",
+      "lede": "Upload a reverby recording, dial the strength by ear, and download the full file — free, no sign-up, nothing leaves your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact headline line reading as the tool's title; nothi",
+          "source": "start-now",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "white tool deck card: left column the drop zone and strength",
+          "label": "Reverb Remover",
+          "capability": "dereverb",
+          "motion": "on completion the dry line draws in over the wet line while"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works",
+                  "emphasis": "normal"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "figure at column width with a one-line caption",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "two quiet cards, surface fill one tone above the ground, no",
+              "source": "use-cases"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "short honest-bounds block set at reading measure beside the",
+          "source": "limitations"
+        },
+        {
+          "type": "faq",
+          "variant": "questions open to answers, one style site-wide",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action in the tool's own verb linking to the too",
+          "source": "start-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one short headline, the billing toggle with its saving besid",
+            "source": "plans"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three plan cards side by side at 1440: Free quieter, Creator",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "grouped comparison rows, recommended column tinted, restacki",
+            "source": "comparison"
+          },
+          {
+            "type": "prose",
+            "variant": "one short verified trust note below the cards",
+            "source": "trust"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed billing, cancelling and refund questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "page title naming contact",
+            "source": "what-to-write"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "form",
+                "variant": "the working message form with its status line, fields name /",
+                "source": "what-to-write",
+                "span": 7,
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "Your name",
+                    "name": "name",
+                    "required": true
+                  },
+                  {
+                    "type": "input",
+                    "label": "Your email",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "Your message",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "plain page title",
+            "source": "data-we-handle"
+          },
+          {
+            "type": "prose",
+            "source": "data-we-handle"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-and-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "plain page title",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "termination"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "plain page title",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "plain page title",
+            "source": "when-refunded"
+          },
+          {
+            "type": "prose",
+            "source": "plans"
+          },
+          {
+            "type": "prose",
+            "source": "when-refunded"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact headline line reading as the tool's title; nothi",
+            "source": "start-now",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "white tool deck card: left column the drop zone and strength",
+            "label": "Reverb Remover",
+            "capability": "dereverb",
+            "motion": "on completion the dry line draws in over the wet line while"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "normal"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "figure at column width with a one-line caption",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "two quiet cards, surface fill one tone above the ground, no",
+                "source": "use-cases"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "short honest-bounds block set at reading measure beside the",
+            "source": "limitations"
+          },
+          {
+            "type": "faq",
+            "variant": "questions open to answers, one style site-wide",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action in the tool's own verb linking to the too",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a message",
+      "summary": "联系页留言表单：校验并送出访客的消息，返回发送状态行。",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the owner's mailbox only; nothing is stored on the site.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Form ready",
+        "working": "Sending…",
+        "success": "Message sent — we reply within two working days.",
+        "error": "Something went wrong — try again.",
+        "empty": "Name, email and message are required"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "value matches an email address",
+          "message": "Enter a valid email address"
+        },
+        {
+          "id": "message-length",
+          "rule": "message at least 10 characters",
+          "message": "Tell us a little more"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submission"
+      },
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "dereverb",
+      "title": "Reverb Remover",
+      "jtbd": "Take an uploaded audio file, reduce room reverb in the browser with a spectral dereverb algorithm whose strength adjusts with live A/B preview, and export the full result as WAV or MP3 without uploading the audio to any server.",
+      "inputs": [
+        {
+          "id": "rrfile",
+          "kind": "file",
+          "label": "Audio file",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "a 1–10 minute spoken recording, WAV or MP3, 5–100 MB"
+          }
+        },
+        {
+          "id": "rrstr",
+          "kind": "number",
+          "label": "Strength",
+          "help": "Rendered as a slider [data-rr-str] with its live value as visible text in [data-rr-str-value]; the result summary states it as 'Strength 50' style text in [data-tool-output]"
+        }
+      ],
+      "output": {
+        "label": "Dereverbed audio",
+        "description": "A result region [data-tool-output] holding the code-drawn paired wet/dry waveform player with a Play/Pause toggle and an 'A: Original' A/B control, plus full-file downloads 'Download WAV' and 'Downloa"
+      },
+      "acceptance": [
+        {
+          "id": "run-and-wav",
+          "given": {
+            "rrstr": "50"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "rrFile",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Strength 50"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ]
+        },
+        {
+          "id": "mp3-export",
+          "given": {
+            "rrstr": "50"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "rrFile",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "done",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download MP3",
+              "type": "mp3",
+              "minSeconds": 1
+            }
+          ]
+        },
+        {
+          "id": "no-file-error",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose an audio file"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "invalid-file-error",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "audio file"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ],
+          "files": {
+            "rrfile": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "bm90IGF1ZGlvCg=="
+            }
+          },
+          "expectedState": "error"
+        },
+        {
+          "id": "rrfile-test-music",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "rrfile": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "expectedState": "success",
+          "platformNote": "Added by Shipsite: no successful case uploaded a file to rrfile, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is decoded and processed with Web Audio in the page itself; no upload endpoint exists and no copy is stored."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "toolPromises": [
+      "Take an uploaded audio file, reduce room reverb in the browser with a spectral dereverb algorithm whose strength adjusts with live A/B preview, and export the full result as WAV or MP3 without uploading the audio to any server."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d9adad192b85b6b573a69da8be650d76d7e1e3ef201be724cbcc541f82e91f85",
+  "assetPlan": [
+    {
+      "path": "/images/entities/row-max-file.svg",
+      "subject": "Max file length",
+      "purpose": "",
+      "alt": "Max file length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-max-file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-files.svg",
+      "subject": "Files per month",
+      "purpose": "",
+      "alt": "Files per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-files",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-batch.svg",
+      "subject": "Batch per job",
+      "purpose": "",
+      "alt": "Batch per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/row-commercial.svg",
+      "subject": "Commercial-use terms",
+      "purpose": "",
+      "alt": "Commercial-use terms",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "row-commercial",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-creator.svg",
+      "subject": "Creator",
+      "purpose": "",
+      "alt": "Creator",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-creator",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#eceff0;--surface:#fbfcfc;--surface-alt:#e2e6e7;--text:#182220;--text-muted:#46534f;--accent:#566310;--accent-strong:#44510c;--on-accent:#fbfcfc;--ink:#1d3a36;--line:#c6cdcd;--radius:12px;--radius-control:8px;}\nhtml{background:var(--background);color:var(--text);font-family:'Public Sans',-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;}\n \nbutton:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,output:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}\nbutton:active{transform:scale(0.98);}\n.ss-primary{background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:var(--radius-control);min-height:48px;border:1px solid transparent;padding:0 24px;cursor:pointer;}\n.ss-primary:hover{background:var(--accent-strong);}\n.ss-primary:active{background:#3a4709;}\n.ss-primary[aria-disabled=\"true\"],.ss-primary:disabled{background:#aebd8a;color:#26320f;cursor:not-allowed;}\n.ss-primary[aria-disabled=\"true\"]:hover{background:#aebd8a;}\n.ss-secondary{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;border:none;cursor:pointer;}\n.ss-secondary:hover{text-decoration-thickness:2px;color:var(--accent);}\n.ss-secondary:disabled{color:var(--text-muted);text-decoration-thickness:1px;cursor:not-allowed;}\n.ss-drop{background:var(--surface);border:2px dashed var(--ink);border-radius:var(--radius-control);min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;}\n.ss-drop:hover{border-color:var(--accent);background:#f3f6ec;}\n.ss-drop.dragover{border-color:var(--accent);background:#f3f6ec;}\n.ss-field-label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px;}\n.ss-slider-row{display:flex;align-items:center;gap:12px;}\n.ss-slider-row input{flex:1;accent-color:var(--accent);height:22px;}\n.ss-slider-row input:disabled{accent-color:#aebd8a;}\n.ss-slider-row output{font-weight:600;min-width:3ch;}\ntextarea,input[type=\"text\"],input[type=\"email\"]{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;padding:8px 12px;font:inherit;color:var(--text);}\ntextarea:hover,input[type=\"text\"]:hover,input[type=\"email\"]:hover{border-color:var(--ink);}\nselect{appearance:none;background:var(--surface) no-repeat right 12px center;border:1px solid var(--line);border-radius:var(--radius-control);min-height:44px;padding:8px 36px 8px 12px;font:inherit;color:var(--text);}\nselect:hover{border-color:var(--ink);}\n \n.ss-play{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:none;background:var(--ink);color:var(--on-accent);cursor:pointer;}\n.ss-play:hover{background:#122c27;}\n.ss-play[data-playing=\"true\"] .icon-play{display:none;}\n.ss-play[data-playing=\"false\"] .icon-pause{display:none;}\n \n@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}\n \n.ss-waveform{width:100%;height:88px;display:block;}\n.ss-waveform .wet{stroke:#8a94a6;}\n.ss-waveform .dry{stroke:var(--accent);}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "dereverb"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Reverb Remover is an independent tool and is not affiliated with LALAL.AI or Auphonic. Your audio is processed in your browser and never uploaded."
+}
