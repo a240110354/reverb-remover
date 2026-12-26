@@ -105,7 +105,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy",
-      "description": "How Reverb Remover handles your audio and account: recordings never leave your browser; only your account email and payment records exist anywhere.",
+      "description": "How Reverb Remover handles your recordings, anonymous job summaries and contact messages. Audio stays in your browser.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",

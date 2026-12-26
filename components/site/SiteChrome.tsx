@@ -14,15 +14,15 @@ import { AccountArea } from "@/components/AccountArea";
 export type ChromeNavItem = { label: string; href: string };
 
 export type SiteChromeProps = {
-  brand: string;
-  logo?: string;
+  brandName: string;
+  brandLogo?: string | null;
   nav: readonly ChromeNavItem[];
-  footerGroups: readonly { title: string; links: readonly ChromeNavItem[] }[];
-  footerNote?: string;
+  footerGroups?: readonly { title: string; links: readonly ChromeNavItem[] }[];
+  footerNote?: string | null;
   menuLabel?: string;
 };
 
-export function SiteHeader({ brand, logo, nav, menuLabel = "Menu" }: SiteChromeProps) {
+export function SiteHeader({ brandName: brand, brandLogo: logo, nav, menuLabel = "Menu" }: SiteChromeProps) {
   const path = usePathname() || "/";
   const base = (href: string) => (href !== "/" && href.endsWith("/") ? href.slice(0, -1) : href);
   const links = nav.map((item) => {
@@ -38,7 +38,7 @@ export function SiteHeader({ brand, logo, nav, menuLabel = "Menu" }: SiteChromeP
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
       <Header
-        brand={<Brand name={brand} logo={logo} />}
+        brand={<Brand name={brand} logo={logo ?? undefined} />}
         links={links}
         actions={<AccountArea />}
         menuLabel={menuLabel}
@@ -47,7 +47,7 @@ export function SiteHeader({ brand, logo, nav, menuLabel = "Menu" }: SiteChromeP
   );
 }
 
-export function SiteFooter({ footerGroups, footerNote }: SiteChromeProps) {
+export function SiteFooter({ footerGroups = [], footerNote }: SiteChromeProps) {
   return (
     <Footer smallprint={footerNote}>
       {footerGroups.map((group) => (

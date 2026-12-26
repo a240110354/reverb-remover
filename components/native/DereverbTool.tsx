@@ -817,7 +817,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
                   download={`${baseName}-no-reverb.wav`}
                   aria-disabled={!wavUrl || undefined}
                   aria-busy={wavBusy || undefined}
-                  onClick={downloadGuard(!wavUrl)}
+                  onClick={downloadGuard(Boolean(wavUrl))}
                 >
                   {wavBusy ? t.downloadRendering : t.downloadWav}
                 </a>
@@ -827,7 +827,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
                   download={`${baseName}-no-reverb.mp3`}
                   aria-disabled={!mp3Url || undefined}
                   aria-busy={mp3Busy || undefined}
-                  onClick={downloadGuard(!mp3Url)}
+                  onClick={downloadGuard(Boolean(mp3Url))}
                 >
                   {mp3Busy ? t.downloadEncoding : t.downloadMp3}
                 </a>

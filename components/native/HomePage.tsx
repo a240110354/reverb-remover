@@ -51,7 +51,7 @@ function SectionBody({ section, content }: { section: PageSection; content: Page
           <div className="home-how">
             <Points
               ordered
-              items={(section.steps ?? []).map((step, index) => ({ key: index, title: step.title, body: step.body }))}
+              items={(section.steps ?? []).map((step, index) => ({ key: String(index), title: step.title, body: step.body }))}
             />
             <figure className="home-figure">
               <p className="home-figure-label">Before — the room fills the pauses</p>
@@ -80,7 +80,7 @@ function SectionBody({ section, content }: { section: PageSection; content: Page
     case "limitations":
       return (
         <Section id={section.id} title={section.title} lead={inline(section.body)}>
-          <Points items={(section.items ?? []).map((item, index) => ({ key: index, title: item.title, body: item.body }))} />
+          <Points items={(section.items ?? []).map((item, index) => ({ key: String(index), title: item.title, body: item.body }))} />
           {content.ctas?.map((cta) => (
             <p key={cta.href} className="home-more">
               <a className="ss-secondary" href={cta.href}>{cta.label}</a>
@@ -91,7 +91,7 @@ function SectionBody({ section, content }: { section: PageSection; content: Page
     case "faq":
       return (
         <Section id={section.id} title={section.title} lead={inline(section.body)}>
-          <Faq items={(content.faq ?? []).map((entry, index) => ({ key: index, question: entry.question, answer: inline(entry.answer) }))} />
+          <Faq items={(content.faq ?? []).map((entry, index) => ({ key: String(index), question: entry.question, answer: inline(entry.answer) }))} />
         </Section>
       );
     case "start-now":

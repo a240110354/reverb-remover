@@ -1,3 +1,5 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -198,10 +200,20 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const response = await this.serve(request, env, ctx);
+    if (env.SHIPSITE_ENVIRONMENT === 'production') return response;
+    const out = new Response(response.body, response);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
+  },
+  async serve(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const kit = await handleShipsiteRelay(request, env) || await handleShipsiteAuth(request, env);
+    if (kit) return kit;
+    if(new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +259,37 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+const rates = new Map();
+async function api(req,env){
+ const u=new URL(req.url),contact=['/api/contact','/api/_site/contact'].includes(u.pathname);
+ if(req.method==='GET'&&u.pathname==='/api/auth/config')return Response.json({ready:false,configured:false},{headers:{'Cache-Control':'no-store'}});
+ if(req.method==='GET'&&u.pathname==='/api/auth/me')return Response.json({signedIn:false},{headers:{'Cache-Control':'no-store'}});
+ const reply=status=>Response.json({ok:status===200},{status,headers:{'Cache-Control':'no-store'}});
+ if(!contact&&u.pathname!=='/api/_site/events') return reply(404);
+ if(req.method!=='POST')return reply(405);
+ if(req.headers.get('Origin')&&req.headers.get('Origin')!==u.origin)return reply(403);
+ const minute=Math.floor(Date.now()/60000),key=contact+':'+(req.headers.get('x-shipsite-qa-visit')||req.headers.get('cf-connecting-ip'));
+ if(rates.size>10000)rates.clear();
+ const rate=rates.get(key)?.minute===minute?rates.get(key):{minute,n:0};rates.set(key,rate);
+ if(++rate.n>(contact?8:120)) return reply(429);
+ if(Number(req.headers.get('content-length'))>24000)return reply(413);
+ const b=await req.json().catch(()=>null);
+ if(!b||typeof b!=='object')return reply(400);
+ const id=crypto.randomUUID().replaceAll('-','').slice(0,16),now=new Date().toISOString();
+ try{
+ if(contact){
+ const {email,message,name}=b;
+ if(typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||typeof message!=='string'||!message.trim()||message.length>10000)return reply(400);
+ await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email,message,name:String(name||'').slice(0,120)}),now).run();
+ }else{
+ if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['purchase','checkout_started','refund'].includes(b.name))return reply(400);
+ const props={};
+ for(const [k,v] of Object.entries(b.props||{}))if(/^(site_version_id|tool|capability|operation|retry|reason|format|duration|probe|utm_source|utm_medium|utm_campaign|utm_content|plan|where|experiment|variant|offer|moment|product|tier)$/.test(k)&&/^[\w .:/-]{1,100}$/.test(String(v)))props[k]=String(v)===v?v:typeof v==='object'?null:v;
+ if(req.headers.has('x-shipsite-qa-visit')||req.headers.get('x-shipsite-probe')==='1')props.probe=1;
+ const path=typeof b.path==='string'&&/^\/[a-z0-9/-]*$/.test(b.path)?b.path:'/';
+ await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id,b.name,path,JSON.stringify(props),now,'').run();
+ }
+ return reply(200);
+ }catch{return reply(503)}
+}

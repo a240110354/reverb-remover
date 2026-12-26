@@ -1,36 +1,13 @@
 {
   "title": "Reverb Remover Pricing & Plans",
-  "description": "Free tier with full 3-minute exports; Creator at $7/mo for 30-minute files and batch; Studio at $15/mo with 2-hour files and commercial terms.",
+  "description": "See what’s included in Reverb Remover for free, from local audio processing to full WAV and MP3 downloads.",
   "h1": "Reverb Remover pricing",
-  "heroText": "Plans for people who rescue recordings for a living: the free tier covers short files in full, and the paid plans lift the file length, add batch processing and saved strength presets. Every tier runs the same in-browser algorithm — paying never changes the quality, only how much you can do.",
+  "heroText": "Clean a recording and download the full result without a subscription.",
   "ctas": [
     {
-      "label": "Get Creator – $7/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "creator"
-    },
-    {
-      "label": "Get Creator yearly – $70/yr",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-annual"
-    },
-    {
-      "label": "Get Studio – $15/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Get Studio yearly – $150/yr",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
+      "label": "Remove reverb for free",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

@@ -100,3 +100,5 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+export const supportWords={name:'Your name',email:'Your email',message:'Your message',send:'Send message',busy:'Sending…',sent:'Message sent. Look for a reply by email.',failed:'Your message was not saved. Please try again.',tool:'Open Reverb Remover',questions:'Common questions',free:'Free',price:'$0',closed:'Paid plans are not available for purchase.',hint:'For audio problems, include your browser, file format and what you heard.'};
