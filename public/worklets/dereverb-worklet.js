@@ -51,21 +51,18 @@ class ReverbFft {
     }
   }
   inverse(re, im) {
-    // Conj-swap trick: run the forward FFT with the buffers swapped, then swap
-    // the halves back and scale. After transform(im, re) the real part of the
-    // IDFT sits in the "im" argument and the imaginary part in "re".
+    // Passing the arrays in reverse order already swaps the outputs back in place.
     this.transform(im, re);
     const n = this.n, scale = 1 / n;
     for (let i = 0; i < n; i++) {
-      const t = re[i];
-      re[i] = im[i] * scale;
-      im[i] = t * scale;
+      re[i] *= scale;
+      im[i] *= scale;
     }
   }
 }
 
 class DereverbProcessor extends AudioWorkletProcessor {
-  constructor() {
+  constructor(options) {
     super();
     this.N = 2048;
     this.hop = 512;
@@ -74,7 +71,7 @@ class DereverbProcessor extends AudioWorkletProcessor {
     for (let i = 0; i < this.N; i++) this.win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / this.N);
     this.norm = 1 / 1.5; // sum of squared Hann at hop N/4
     this.bins = this.N / 2 + 1;
-    this.cut = 0.5;
+    this.cut = (options?.processorOptions?.strength ?? 50) / 100;
     this.decay = this.envelopeDecay(this.cut);
     this.rePos = 0; // write cursor in the input ring
     this.inBuf = [new Float32Array(this.N)]; // mono accumulation (channels mixed to mid)

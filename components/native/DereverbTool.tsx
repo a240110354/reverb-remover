@@ -21,7 +21,7 @@ import { Dropzone } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
-type ToolState = "idle" | "working" | "done" | "error";
+type ToolState = "idle" | "working" | "success" | "error";
 
 const HOP = 512;
 const COLUMNS = 560;
@@ -142,13 +142,13 @@ async function renderProcessed(buffer: AudioBuffer, strength: number): Promise<A
   const src = off.createBufferSource();
   src.buffer = buffer;
   const node = new AudioWorkletNode(off, "dereverb-processor", {
+    processorOptions: { strength },
     numberOfInputs: 1,
     numberOfOutputs: 1,
     outputChannelCount: [2],
     channelCount: 2,
     channelCountMode: "explicit",
   });
-  node.port.postMessage({ strength });
   src.connect(node);
   node.connect(off.destination);
   src.start(0);
@@ -477,7 +477,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       await kickExport();
       void audioRef.current?.play().catch(() => { /* Manual play remains available. */ });
       setProgress(100);
-      setState("done");
+      setState("success");
       setSeekFrac(0);
     } catch (err) {
       const code = String((err as Error)?.message || "");
@@ -548,7 +548,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       strengthRef.current = v;
       setStrength(v);
       graphRef.current?.worklet.port.postMessage({ strength: v });
-      if (state !== "done") return;
+      if (state !== "success") return;
       cancelAnimationFrame(dryRafRef.current);
       dryRafRef.current = requestAnimationFrame(() => {
         computeDry();
@@ -784,7 +784,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
               </p>
             </div>
           )}
-          {state === "done" && (
+          {state === "success" && (
             <div className="rr-result">
               <p className="rr-output" data-tool-output="">
                 {doneText}
