@@ -265,7 +265,22 @@ async function api(req,env){
  const u=new URL(req.url),contact=['/api/contact','/api/_site/contact'].includes(u.pathname);
  if(req.method==='GET'&&u.pathname==='/api/auth/config')return Response.json({ready:false,configured:false},{headers:{'Cache-Control':'no-store'}});
  if(req.method==='GET'&&u.pathname==='/api/auth/me')return Response.json({signedIn:false},{headers:{'Cache-Control':'no-store'}});
- const reply=status=>Response.json({ok:status===200},{status,headers:{'Cache-Control':'no-store'}});
+ const form=contact && req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()==='application/x-www-form-urlencoded';
+ let draft;
+ const reply=status=>{
+   const headers={'Cache-Control':'no-store'};
+   if(form && req.headers.get('accept')?.includes('text/html')){
+     const value=k=>typeof draft?.[k]==='string'?draft[k].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'):'';
+     const text=status===200?'Message sent.':'Message not sent. Review your message and try again.';
+     const retry=status!==200 && draft ? `<form method="post" action="/api/_site/contact">
+       <p><label>Name <input required name="name" maxlength="120" value="${value('name')}"></label></p>
+       <p><label>Email <input required type="email" name="email" maxlength="254" value="${value('email')}"></label></p>
+       <p><label>Message <textarea required name="message" maxlength="4000" rows="6">${value('message')}</textarea></label></p>
+       <button>Try again</button></form>`:'';
+     return new Response(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Contact</title><p>${text}</p>${retry}<a href="/contact/">Contact</a></html>`,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
+   }
+   return Response.json({ok:status===200},{status,headers});
+ };
  if(!contact&&u.pathname!=='/api/_site/events') return reply(404);
  if(req.method!=='POST')return reply(405);
  if(req.headers.get('Origin')&&req.headers.get('Origin')!==u.origin)return reply(403);
@@ -274,14 +289,18 @@ async function api(req,env){
  const rate=rates.get(key)?.minute===minute?rates.get(key):{minute,n:0};rates.set(key,rate);
  if(++rate.n>(contact?8:120)) return reply(429);
  if(Number(req.headers.get('content-length'))>24000)return reply(413);
- const b=await req.json().catch(()=>null);
+ const b=form ? await req.formData().then(data=>Object.fromEntries(data)).catch(()=>null) : await req.json().catch(()=>null);
  if(!b||typeof b!=='object')return reply(400);
  const id=crypto.randomUUID().replaceAll('-','').slice(0,16),now=new Date().toISOString();
  try{
  if(contact){
+ draft=b;
  const {email,message,name}=b;
  if(typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||typeof message!=='string'||!message.trim()||message.length>10000)return reply(400);
- await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email,message,name:String(name||'').slice(0,120)}),now).run();
+ const init=await env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT)').run();
+ if(!init.success)return reply(503);
+ const inserted=await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email,message,name:String(name||'').slice(0,120)}),now).run();
+ if(!inserted.success || inserted.meta?.changes!==1)return reply(503);
  }else{
  if(!/^[a-z][a-z0-9_]{1,39}$/.test(b.name||'')||['purchase','checkout_started','refund'].includes(b.name))return reply(400);
  const props={};

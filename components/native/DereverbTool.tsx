@@ -110,7 +110,7 @@ type LameEncoder = {
 
 /** Real MP3 (LAME) of a rendered buffer, encoded in yielded slices so the page stays responsive. */
 async function encodeMp3(buffer: AudioBuffer): Promise<Blob> {
-  const mod = (await import("@breezystack/lamejs")) as unknown as {
+  const mod = (await import("@breezystack/lamejs").catch(() => { throw new Error("mp3-load"); })) as unknown as {
     Mp3Encoder: new (channels: number, sampleRate: number, kbps: number) => LameEncoder;
   };
   const channels = Math.min(2, buffer.numberOfChannels);
@@ -137,7 +137,8 @@ async function renderProcessed(buffer: AudioBuffer, strength: number): Promise<A
   const OAC = w.OfflineAudioContext || w.webkitOfflineAudioContext;
   if (!OAC) throw new Error("no-offline-context");
   const off = new OAC(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
-  await off.audioWorklet.addModule("/worklets/dereverb-worklet.js");
+  try { await off.audioWorklet.addModule("/worklets/dereverb-worklet.js"); }
+  catch { throw new Error("worklet-load"); }
   const src = off.createBufferSource();
   src.buffer = buffer;
   const node = new AudioWorkletNode(off, "dereverb-processor", {
@@ -172,8 +173,9 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
   const [mp3Busy, setMp3Busy] = useState(false);
   const [over, setOver] = useState(false);
   const [seekFrac, setSeekFrac] = useState(0);
-  const [exportError, setExportError] = useState(false);
+  const [exportError, setExportError] = useState("");
 
+  const aliasRef = useRef<HTMLInputElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -311,7 +313,11 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       if (!ctx.audioWorklet) throw new Error("no-worklet");
       const withModule = ctx as AudioContext & { __rrModule?: Promise<void> };
       if (!withModule.__rrModule) withModule.__rrModule = ctx.audioWorklet.addModule("/worklets/dereverb-worklet.js");
-      await withModule.__rrModule;
+      try { await withModule.__rrModule; }
+      catch {
+        delete withModule.__rrModule;
+        throw new Error("worklet-load");
+      }
       const url = URL.createObjectURL(file);
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = url;
@@ -390,32 +396,34 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
 
   const kickExport = useCallback(async () => {
     const buffer = bufferRef.current;
-    if (!buffer || busyRef.current) return;
-    busyRef.current = true;
+    if (!buffer) return;
     const token = ++exportTokenRef.current;
     setWavBusy(true);
     setMp3Busy(true);
-    setExportError(false);
+    setExportError("");
     try {
       const rendered = await renderProcessed(buffer, strengthRef.current);
       if (token !== exportTokenRef.current) return;
+      const nextwav = URL.createObjectURL(encodeWav(rendered));
       if (wavUrlRef.current) URL.revokeObjectURL(wavUrlRef.current);
-      wavUrlRef.current = URL.createObjectURL(encodeWav(rendered));
+      wavUrlRef.current = nextwav;
       setWavUrl(wavUrlRef.current);
       setWavBusy(false);
       const mp3Blob = await encodeMp3(rendered);
       if (token !== exportTokenRef.current) return;
+      const nextmp3 = URL.createObjectURL(mp3Blob);
       if (mp3UrlRef.current) URL.revokeObjectURL(mp3UrlRef.current);
-      mp3UrlRef.current = URL.createObjectURL(mp3Blob);
+      mp3UrlRef.current = nextmp3;
       setMp3Url(mp3UrlRef.current);
       setMp3Busy(false);
-    } catch {
+    } catch (error) {
       if (token !== exportTokenRef.current) return;
       setWavBusy(false);
       setMp3Busy(false);
-      setExportError(true);
-    } finally {
-      busyRef.current = false;
+      const code = error instanceof Error ? error.message : "";
+      setExportError(code === "mp3-load" ? "The MP3 encoder could not load. Check your connection and try again."
+        : code === "worklet-load" ? "The audio processor could not load. Check your connection and try again."
+        : "Export failed. Try again. Any earlier downloads still use their previous settings.");
     }
   }, []);
 
@@ -443,6 +451,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
     try {
       setStageText(formatMessage(t.stageDecode, { name: file.name }));
       const ctx = ensureContext();
+      void ctx.resume().catch(() => { /* Playback can resume on a user gesture. */ });
       setProgress(10);
       const data = await file.arrayBuffer();
       setProgress(16);
@@ -465,13 +474,17 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       await ensureGraph(file);
       computeDry();
       draw();
+      await kickExport();
+      void audioRef.current?.play().catch(() => { /* Manual play remains available. */ });
       setProgress(100);
       setState("done");
       setSeekFrac(0);
-      void kickExport();
     } catch (err) {
       const code = String((err as Error)?.message || "");
-      if (code === "no-worklet" || code === "no-audio-context") {
+      if (code === "worklet-load") {
+        setErrorCode("worklet_load");
+        setErrorText("The audio processor could not load. Check your connection and try again.");
+      } else if (code === "no-worklet" || code === "no-audio-context") {
         setErrorCode("worklet_missing");
         setErrorText(t.errorWorklet);
       } else {
@@ -512,6 +525,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       setDuration(0);
       setPlaying(false);
       setListen("b");
+      setExportError("");
       setWavUrl(null);
       setMp3Url(null);
       setWavBusy(false);
@@ -541,7 +555,11 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
         draw();
       });
       if (refreshTimerRef.current) window.clearTimeout(refreshTimerRef.current);
-      refreshTimerRef.current = window.setTimeout(() => void kickExport(), 900);
+      ++exportTokenRef.current;
+      setWavBusy(true);
+      setMp3Busy(true);
+      setExportError("");
+      refreshTimerRef.current = window.setTimeout(async () => { await kickExport(); }, 900);
     },
     [state, computeDry, draw, kickExport]
   );
@@ -617,10 +635,10 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
     [syncPlayheadDom]
   );
 
-  const downloadGuard = (ready: boolean) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
+  const downloadGuard = (ready: boolean) => async (e: ReactMouseEvent<HTMLAnchorElement>) => {
     if (!ready) {
       e.preventDefault();
-      void kickExport();
+      if (!wavBusy && !mp3Busy) await kickExport();
     }
   };
 
@@ -634,7 +652,11 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       e.preventDefault();
       setOver(false);
       const f = e.dataTransfer?.files?.[0];
-      if (f) acceptFile(f);
+      if (f) {
+        if (inputRef.current) inputRef.current.files = e.dataTransfer.files;
+        if (aliasRef.current) aliasRef.current.files = e.dataTransfer.files;
+        acceptFile(f);
+      }
     },
     [acceptFile]
   );
@@ -643,6 +665,14 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
   const primaryLabel = state === "working" ? t.primaryWorking : ready ? t.primaryReady : t.primaryNotReady;
   const doneText = formatMessage(t.outputDone, { strength, duration: fmtTime(duration) });
   const baseName = safeName(fileLabel || "audio");
+
+  function onFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    if (file) acceptFile(file);
+    const current = event.currentTarget;
+    const chooser = current === inputRef.current ? aliasRef.current : inputRef.current;
+    if (chooser) chooser.files = current.files;
+  }
 
   return (
     <section
@@ -658,6 +688,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part rr-col-input">
           <div className="rr-dropwrap" onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
+            <input ref={aliasRef} aria-hidden="true" tabIndex={-1} className="rr-file-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,.aifc,.mp4,.caf" id="rrFileAlias" type="file" data-tool-input="rrfile" onChange={onFileChange} />
             <Dropzone
               over={over}
               file={
@@ -667,23 +698,19 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
                   className="rr-file-input"
                   id="rrFile"
                   name="rrFile"
-                  data-tool-input="rrfile"
+                  data-tool-input="rrFile"
                   accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,.aifc,.mp4,.caf"
                   aria-label={t.chooseLabel}
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    if (f) acceptFile(f);
-                    e.target.value = "";
-                  }}
+                  onChange={onFileChange}
                 />
               }
               choose={ready ? t.chooseAgainLabel : t.chooseLabel}
             >
-              <svg className="rr-upload-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <label htmlFor="rrFileAlias" style={{cursor:"pointer"}}><svg className="rr-upload-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 3l4.5 4.5-1.4 1.4L13 6.8V15h-2V6.8L8.9 8.9 7.5 7.5 12 3z" fill="currentColor" />
                 <path d="M5 15v4h14v-4h2v6H3v-6h2z" fill="currentColor" opacity="0.55" />
               </svg>
-              {ready ? <p className="rr-file-name">{fileLabel}</p> : <p className="rr-drop-title">{t.dropTitle}</p>}
+              {ready ? <span className="rr-file-name">{fileLabel}</span> : <span className="rr-drop-title">{t.dropTitle}</span>}</label>
               <p className="rr-drop-hint">{ready ? metaText || formatMessage(t.fileReady, { name: fileLabel, duration: "—", rate: "—", channels: "" }) : t.dropHint}</p>
             </Dropzone>
           </div>
@@ -815,21 +842,21 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
               <div className="rr-downloads">
                 <a
                   className="rr-download"
-                  href={wavUrl ?? undefined}
+                  href={wavBusy ? undefined : wavUrl ?? undefined}
                   download={`${baseName}-no-reverb.wav`}
-                  aria-disabled={!wavUrl || undefined}
+                  aria-disabled={wavBusy || !wavUrl || undefined}
                   aria-busy={wavBusy || undefined}
-                  onClick={downloadGuard(Boolean(wavUrl))}
+                  onClick={downloadGuard(!wavBusy && Boolean(wavUrl))}
                 >
                   {wavBusy ? t.downloadRendering : t.downloadWav}
                 </a>
                 <a
                   className="rr-download"
-                  href={mp3Url ?? undefined}
+                  href={mp3Busy ? undefined : mp3Url ?? undefined}
                   download={`${baseName}-no-reverb.mp3`}
-                  aria-disabled={!mp3Url || undefined}
+                  aria-disabled={mp3Busy || !mp3Url || undefined}
                   aria-busy={mp3Busy || undefined}
-                  onClick={downloadGuard(Boolean(mp3Url))}
+                  onClick={downloadGuard(!mp3Busy && Boolean(mp3Url))}
                 >
                   {mp3Busy ? t.downloadEncoding : t.downloadMp3}
                 </a>
@@ -839,7 +866,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
         </div>
       </div>
       {exportError ? (
-        <p className="rr-export-error" role="status">{t.errorExport}</p>
+        <p className="rr-export-error" role="status">{exportError} <button type="button" onClick={async () => { await kickExport(); }}>Retry export</button></p>
       ) : null}
       <audio ref={audioRef} className="rr-audio" preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
     </section>
