@@ -945,15 +945,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ],
-    "reviewPricing": true
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1144,5 +1135,14 @@
       ]
     }
   ],
-  "footerNote": "Reverb Remover is an independent tool and is not affiliated with LALAL.AI or Auphonic. Your audio is processed in your browser and never uploaded."
+  "footerNote": "Reverb Remover is an independent tool and is not affiliated with LALAL.AI or Auphonic. Your audio is processed in your browser and never uploaded.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  }
 }

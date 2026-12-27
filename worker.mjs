@@ -291,5 +291,8 @@ async function api(req,env){
  await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id,b.name,path,JSON.stringify(props),now,'').run();
  }
  return reply(200);
- }catch{return reply(503)}
+ }catch(error){
+   console.error(contact ? "Contact insert failed" : "Event insert failed", env.DB ? error.message : "Missing D1 binding: DB");
+   return reply(503);
+ }
 }

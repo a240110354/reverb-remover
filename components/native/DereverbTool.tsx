@@ -665,6 +665,8 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
                   ref={inputRef}
                   type="file"
                   className="rr-file-input"
+                  id="rrFile"
+                  name="rrFile"
                   data-tool-input="rrfile"
                   accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,.aifc,.mp4,.caf"
                   aria-label={t.chooseLabel}
@@ -718,7 +720,7 @@ export default function DereverbTool({ strings: t }: { strings: UiStrings }) {
               type="button"
               className="ss-primary rr-primary primary"
               data-jtbd-action=""
-              aria-disabled={state === "idle" && !ready ? true : undefined}
+              disabled={state === "working"}
               aria-busy={state === "working" || undefined}
               onClick={() => void run()}
             >

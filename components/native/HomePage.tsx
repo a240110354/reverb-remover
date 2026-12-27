@@ -5,9 +5,10 @@
 
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import DereverbTool from "./DereverbTool";
-import { SiteFooter, SiteHeader, type SiteChromeProps } from "@/components/site/SiteChrome";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 
 /**
  * The explanatory figure the plan's composition reserves beside the how-it-works
@@ -108,11 +109,11 @@ function SectionBody({ section, content }: { section: PageSection; content: Page
   }
 }
 
-export default function HomePage({ content, config }: { content: PageContent; config: SiteChromeProps }) {
+export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor("en");
   return (
     <>
-      <SiteHeader {...config} />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <DereverbTool strings={strings} />
@@ -121,7 +122,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <SectionBody key={section.id} section={section} content={content} />
         ))}
       </main>
-      <SiteFooter {...config} />
+      <SiteFooter config={config} />
     </>
   );
 }

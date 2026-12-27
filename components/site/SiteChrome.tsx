@@ -3,29 +3,18 @@
 // The site's shared chrome: one header and one footer that every page renders.
 // The chrome contract this file keeps: SiteHeader and SiteFooter are named
 // exports, each page passes its own config in as props (a client component
-// never imports lib/site-config), the header's links carry aria-current, the
-// account control sits at the right end of the row, the skip link targets
-// #main, and the footer lists every top-level page, the legal ones included.
+// never imports the runtime config), and the footer includes legal links.
 
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
 
-export type ChromeNavItem = { label: string; href: string };
+import type { SiteConfig } from "@/lib/site-config";
 
-export type SiteChromeProps = {
-  brandName: string;
-  brandLogo?: string | null;
-  nav: readonly ChromeNavItem[];
-  footerGroups?: readonly { title: string; links: readonly ChromeNavItem[] }[];
-  footerNote?: string | null;
-  menuLabel?: string;
-};
-
-export function SiteHeader({ brandName: brand, brandLogo: logo, nav, menuLabel = "Menu" }: SiteChromeProps) {
-  const path = usePathname() || "/";
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath || pathname || "/";
   const base = (href: string) => (href !== "/" && href.endsWith("/") ? href.slice(0, -1) : href);
-  const links = nav.map((item) => {
+  const links = config.nav.map((item) => {
     const target = base(item.href);
     const active = target === "/" ? path === "/" : path === target || path.startsWith(`${target}/`);
     return (
@@ -38,19 +27,18 @@ export function SiteHeader({ brandName: brand, brandLogo: logo, nav, menuLabel =
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
       <Header
-        brand={<Brand name={brand} logo={logo ?? undefined} />}
+        brand={<Brand name={config.brandName} logo={config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : undefined} />}
         links={links}
-        actions={<AccountArea />}
-        menuLabel={menuLabel}
+        menuLabel="Menu"
       />
     </>
   );
 }
 
-export function SiteFooter({ footerGroups = [], footerNote }: SiteChromeProps) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <Footer smallprint={footerNote}>
-      {footerGroups.map((group) => (
+    <Footer smallprint={config.footerNote}>
+      {config.footerGroups?.map((group) => (
         <nav key={group.title} aria-label={group.title} className="ss-footer-group">
           <h2 className="ss-footer-title">{group.title}</h2>
           <ul className="ss-footer-links">
