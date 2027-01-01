@@ -1,13 +1,11 @@
 "use client";
 
-// The owner's analytics tags (lib/site-config.json → analyticsTags, kept
-// current by Shipsite), mounted once in the rendered body. It renders nothing:
-// on the production build its effect appends each configured tag to
-// document.head with the vendor's ordinary bootstrap written as code, never as
-// script text. Preview and local builds mount nothing, so reporting stays
-// isolated from QA and development traffic.
+// Read the site's static analyticsTags without a settings request. Only a
+// production build may load vendors, subject to the site's privacy policy.
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site-config";
+import measurementMode, { firstPartyOnly } from "@/lib/shipsite-measure-mode";
+import { mayReport } from "@/lib/shipsite-events";
 
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
 type GtagFn = (...args: unknown[]) => void;
@@ -24,9 +22,12 @@ const CLOUDFLARE_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.
 // layout remount) must not duplicate a tag.
 const appended = new Set<string>();
 
-function appendScript(src: string, attrs: Record<string, string> = {}): void {
+function appendScript(src: string, attrs: Record<string, string> = {}, initialize?: () => void): void {
   if (appended.has(src) || document.querySelector(`script[src="${src}"]`)) return;
   appended.add(src);
+  // Guard the bootstrap as well as the script: a second config command can
+  // produce another page view even when the script itself is already loaded.
+  initialize?.();
   const script = document.createElement("script");
   script.src = src;
   script.async = true;
@@ -34,12 +35,38 @@ function appendScript(src: string, attrs: Record<string, string> = {}): void {
   document.head.appendChild(script);
 }
 
-export function AnalyticsTags(): null {
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    const tags = siteConfig.analyticsTags;
-    if (!tags) return;
+function watchConsent(load: (tags: NonNullable<typeof siteConfig.analyticsTags>) => void) {
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+  const tags = siteConfig.analyticsTags;
+  if (!tags || firstPartyOnly || measurementMode === "none") return;
 
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
+  const browser = window as typeof window & { doNotTrack?: string };
+  const dnt = [nav.doNotTrack, nav.msDoNotTrack, browser.doNotTrack];
+  if (nav.globalPrivacyControl === true || dnt.some(value => value === "1" || value === "yes")) return;
+
+  if (mayReport()) load(tags);
+  if (measurementMode !== "session") return;
+
+  const onConsent = (event: Event) => {
+    const granted = (event as CustomEvent<unknown>).detail === true;
+    if (tags.ga4 && appended.has(`${GA4_SRC}?id=${encodeURIComponent(tags.ga4)}`)) {
+      // Stop an already loaded GA destination on withdrawal without loading
+      // another copy if the visitor subsequently grants consent again.
+      const ga = window as typeof window & { [key: `ga-disable-${string}`]: boolean };
+      ga[`ga-disable-${tags.ga4}`] = !granted;
+    }
+    if (granted) {
+      // Let the measurement kit process the same consent event first.
+      queueMicrotask(() => { if (mayReport()) load(tags); });
+    }
+  };
+  window.addEventListener("shipsite:analytics-consent", onConsent);
+  return () => window.removeEventListener("shipsite:analytics-consent", onConsent);
+}
+
+export function AnalyticsTags(): null {
+  useEffect(() => watchConsent((tags) => {
     const win = window as typeof window & {
       dataLayer?: unknown[];
       gtag?: GtagFn;
@@ -48,14 +75,23 @@ export function AnalyticsTags(): null {
 
     const ga4 = tags.ga4;
     if (typeof ga4 === "string" && ga4) {
-      win.dataLayer = win.dataLayer || [];
-      const gtag: GtagFn = (...args) => {
-        win.dataLayer?.push(args);
-      };
-      win.gtag = win.gtag || gtag;
-      win.gtag("js", new Date());
-      win.gtag("config", ga4);
-      appendScript(`${GA4_SRC}?id=${encodeURIComponent(ga4)}`);
+      appendScript(`${GA4_SRC}?id=${encodeURIComponent(ga4)}`, {}, () => {
+        win.dataLayer = win.dataLayer || [];
+        // Google's command queue expects an Arguments object, not an array.
+        win.gtag = win.gtag || function () {
+          win.dataLayer?.push(arguments);
+        };
+        if (measurementMode === "aggregate") {
+          win.gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          });
+        }
+        win.gtag("js", new Date());
+        win.gtag("config", ga4);
+      });
     }
 
     const clarity = tags.clarity;
@@ -70,9 +106,10 @@ export function AnalyticsTags(): null {
 
     const gtm = tags.gtm;
     if (typeof gtm === "string" && gtm) {
-      win.dataLayer = win.dataLayer || [];
-      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      appendScript(`${GTM_SRC}?id=${encodeURIComponent(gtm)}`);
+      appendScript(`${GTM_SRC}?id=${encodeURIComponent(gtm)}`, {}, () => {
+        win.dataLayer = win.dataLayer || [];
+        win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      });
     }
 
     const cloudflare = tags.cloudflare;
@@ -97,7 +134,7 @@ export function AnalyticsTags(): null {
         // An invalid configured address contributes no script.
       }
     }
-  }, []);
+  }), []);
 
   return null;
 }
