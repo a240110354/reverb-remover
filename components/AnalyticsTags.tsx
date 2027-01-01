@@ -8,6 +8,8 @@
 // isolated from QA and development traffic.
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site-config";
+import measurementMode, { firstPartyOnly } from "@/lib/shipsite-measure-mode";
+import { mayReport } from "@/lib/shipsite-events";
 
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
 type GtagFn = (...args: unknown[]) => void;
@@ -24,9 +26,11 @@ const CLOUDFLARE_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.
 // layout remount) must not duplicate a tag.
 const appended = new Set<string>();
 
-function appendScript(src: string, attrs: Record<string, string> = {}): void {
+function appendScript(src: string, attrs: Record<string, string> = {}, bootstrap?: () => void): void {
   if (appended.has(src) || document.querySelector(`script[src="${src}"]`)) return;
   appended.add(src);
+  // Guard queued vendor commands as well as the script itself on remount.
+  bootstrap?.();
   const script = document.createElement("script");
   script.src = src;
   script.async = true;
@@ -34,45 +38,65 @@ function appendScript(src: string, attrs: Record<string, string> = {}): void {
   document.head.appendChild(script);
 }
 
-export function AnalyticsTags(): null {
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    const tags = siteConfig.analyticsTags;
-    if (!tags) return;
+function bindTags(tags: NonNullable<typeof siteConfig.analyticsTags>) {
+  const win = window as typeof window & {
+    dataLayer?: unknown[];
+    gtag?: GtagFn;
+    clarity?: ClarityFn;
+    doNotTrack?: string;
+    [key: `ga-disable-${string}`]: boolean | undefined;
+  };
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
+  const ga4 = tags.ga4;
+  const ga4Src = typeof ga4 === "string" && ga4 ? `${GA4_SRC}?id=${encodeURIComponent(ga4)}` : null;
 
-    const win = window as typeof window & {
-      dataLayer?: unknown[];
-      gtag?: GtagFn;
-      clarity?: ClarityFn;
-    };
+  const sync = (event?: Event) => {
+    const optedOut = nav.globalPrivacyControl === true ||
+      [nav.doNotTrack, nav.msDoNotTrack, win.doNotTrack].some(value => value === "1" || value === "yes");
+    const allowed = !optedOut && (!event || (event as CustomEvent).detail === true) && mayReport();
+    // Withdrawal must also stop the already-loaded GA destination.
+    if (measurementMode === "session" && ga4Src && appended.has(ga4Src)) {
+      win[`ga-disable-${ga4}`] = !allowed;
+    }
+    if (!allowed) return;
 
-    const ga4 = tags.ga4;
-    if (typeof ga4 === "string" && ga4) {
-      win.dataLayer = win.dataLayer || [];
-      const gtag: GtagFn = (...args) => {
-        win.dataLayer?.push(args);
-      };
-      win.gtag = win.gtag || gtag;
-      win.gtag("js", new Date());
-      win.gtag("config", ga4);
-      appendScript(`${GA4_SRC}?id=${encodeURIComponent(ga4)}`);
+    if (ga4Src) {
+      appendScript(ga4Src, {}, () => {
+        win.dataLayer = win.dataLayer || [];
+        // gtag.js expects an arguments object for each queued command.
+        win.gtag = win.gtag || function () {
+          win.dataLayer?.push(arguments);
+        };
+        if (measurementMode === "aggregate") {
+          win.gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          });
+        }
+        win.gtag("js", new Date());
+        win.gtag("config", ga4);
+      });
     }
 
     const clarity = tags.clarity;
     if (typeof clarity === "string" && clarity) {
-      const bootstrap = ((...args: unknown[]) => {
-        bootstrap.q = bootstrap.q || [];
-        bootstrap.q.push(args);
-      }) as ClarityFn;
-      win.clarity = win.clarity || bootstrap;
-      appendScript(`${CLARITY_SRC}${encodeURIComponent(clarity)}`);
+      appendScript(`${CLARITY_SRC}${encodeURIComponent(clarity)}`, {}, () => {
+        const bootstrap = ((...args: unknown[]) => {
+          bootstrap.q = bootstrap.q || [];
+          bootstrap.q.push(args);
+        }) as ClarityFn;
+        win.clarity = win.clarity || bootstrap;
+      });
     }
 
     const gtm = tags.gtm;
     if (typeof gtm === "string" && gtm) {
-      win.dataLayer = win.dataLayer || [];
-      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      appendScript(`${GTM_SRC}?id=${encodeURIComponent(gtm)}`);
+      appendScript(`${GTM_SRC}?id=${encodeURIComponent(gtm)}`, {}, () => {
+        win.dataLayer = win.dataLayer || [];
+        win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      });
     }
 
     const cloudflare = tags.cloudflare;
@@ -97,6 +121,19 @@ export function AnalyticsTags(): null {
         // An invalid configured address contributes no script.
       }
     }
+  };
+
+  sync();
+  if (measurementMode !== "session") return;
+  window.addEventListener("shipsite:analytics-consent", sync);
+  return () => window.removeEventListener("shipsite:analytics-consent", sync);
+}
+
+export function AnalyticsTags(): null {
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || firstPartyOnly || measurementMode === "none") return;
+    const tags = siteConfig.analyticsTags;
+    if (tags) return bindTags(tags);
   }, []);
 
   return null;
