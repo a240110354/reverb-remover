@@ -1,0 +1,16 @@
+{
+  "name": "Reverb Remover",
+  "short_name": "Reverb Remover",
+  "description": "Remove reverb from audio in your browser. No sign-up, no upload – your file stays on your device. Compare before and after, then download the full result for free.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eceff0",
+  "theme_color": "#eceff0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

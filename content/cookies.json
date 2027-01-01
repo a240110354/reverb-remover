@@ -1,0 +1,59 @@
+{
+  "title": "Cookie Policy – Reverb Remover",
+  "description": "How Reverb Remover uses cookies and local browser storage, what it never stores, and how to control or delete cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "Reverb Remover runs its echo removal in your browser. This page explains the small amount of data the site keeps on your device, what it never keeps, and how you can clear it.",
+  "ctas": [
+    {
+      "label": "Remove reverb from a file",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What the site stores on your device",
+      "body": "The site sets no advertising or tracking cookies of its own. Two kinds of local storage exist, both on your device only.",
+      "items": [
+        {
+          "title": "Preference storage",
+          "body": "Your browser keeps small settings between visits, such as the audio format you last exported and whether you chose yearly or monthly billing on the pricing page. Clearing it only resets these defaults."
+        },
+        {
+          "title": "Session data",
+          "body": "The audio file you open for dereverb stays in your browser's memory for the current session and is never uploaded to a server. Closing the tab discards it."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "If you buy a paid plan, the payment provider (Stripe) may set cookies during checkout to process the payment securely and prevent fraud. Those cookies are governed by Stripe's own privacy policy, and they are set only on the checkout pages, not on the tool itself."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "How to control cookies",
+      "body": "Every mainstream browser lets you block or delete cookies and site data in its settings. Deleting the site's storage removes your saved preferences; the tool itself keeps working, because audio cleanup runs entirely on your device and needs no account or stored data to function."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use cookies to track me across other websites?",
+      "answer": "No. The site sets no advertising or cross-site tracking cookies. The only local data is your own device's preference storage and, during a checkout, cookies set by the payment provider under its own policy."
+    },
+    {
+      "question": "Does the tool work if I block all cookies?",
+      "answer": "Yes. Dereverb runs in your browser and needs no cookie to work. Blocking storage only resets conveniences such as remembering your last export format."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    }
+  }
+}

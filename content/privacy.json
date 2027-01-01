@@ -1,0 +1,51 @@
+{
+  "title": "Privacy Policy",
+  "description": "How Reverb Remover handles your recordings, anonymous job summaries and contact messages. Audio stays in your browser.",
+  "h1": "Privacy policy",
+  "heroText": "This site handles very little personal data, because the tool was built that way. Audio is processed on your own device and is never uploaded, so there is no copy of your recording to protect on our side.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-handle",
+      "title": "What data exists and why",
+      "body": "Three categories, nothing else.",
+      "items": [
+        {
+          "title": "Your audio",
+          "body": "Recordings are processed in your browser and never reach our servers. We do not store, copy or transmit your files, and have no way to listen to them."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in, we keep your email address to run sign-in, purchases, receipts and service notices. It is kept while your account is open and deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details are entered at the payment provider's hosted checkout and are never seen or stored by this site."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-rights",
+      "title": "Cookies and your rights",
+      "body": "The site uses no advertising or tracking cookies — only the cookies sign-in and checkout need. You can access, correct or delete your account data at any time through the [contact form](/contact/), and clearing this site's cookies in your browser withdraws any consent they imply."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    }
+  }
+}

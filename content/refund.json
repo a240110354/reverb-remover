@@ -1,0 +1,109 @@
+{
+  "title": "Refund Policy – Reverb Remover",
+  "description": "When Reverb Remover refunds a Creator or Studio plan, how to request a refund, and how cancelling affects your plan and your files.",
+  "h1": "Refund Policy",
+  "heroText": "Paid plans on Reverb Remover are billed by Stripe and can be cancelled at any time. This page states when a charge is refunded, how to ask for one, and what cancelling changes.",
+  "ctas": [
+    {
+      "label": "Request a refund via the contact form",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans covered by this policy",
+      "body": "Two paid plans exist, each with a monthly and a yearly price. Both renew automatically until cancelled.",
+      "table": {
+        "caption": "Paid plans and billing periods",
+        "columns": [
+          "Plan",
+          "Monthly",
+          "Yearly",
+          "Files per month"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Creator",
+              "$7 a month",
+              "$70 a year",
+              "100 files, up to 30 minutes each"
+            ],
+            "status": "working",
+            "recordKey": "plan-creator"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$15 a month",
+              "$150 a year",
+              "400 files, up to 120 minutes each"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "when-refunded",
+      "title": "When we refund",
+      "body": "Refunds are handled by a person, not an automatic rule, and each request is read on its own. As a working policy:",
+      "items": [
+        {
+          "title": "Within 14 days of a charge",
+          "body": "If the tool could not do its job on your files — for example the dereverb output showed no real vocal clarity improvement on your interview recording — a full refund is granted within 14 days of that charge."
+        },
+        {
+          "title": "Technical failure",
+          "body": "If a billing error, duplicate charge or failed export leaves you paying for audio cleanup you could not use, the affected amount is refunded regardless of when it happened."
+        },
+        {
+          "title": "After 14 days of normal use",
+          "body": "A plan that worked as described is not refunded for the period already used. You can cancel to stop the next renewal at any time."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through the form on the contact page. Include the email address on the purchase, the date and amount of the charge, and one line on what went wrong (for example, the audio format or file you tried and the result you saw). A reply with the outcome comes to the same address, normally within two business days."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Cancelling stops the next renewal immediately. Your plan stays active, with all its limits and export options, until the end of the period you already paid for; unused files in that month are not carried over or paid out. Cancelling is not a refund: it only prevents future charges."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to files I already processed if I cancel?",
+      "answer": "Processed exports are yours and were downloaded while your plan was active. Cancelling does not take them back; it only stops the next billing renewal."
+    },
+    {
+      "question": "Can I switch from monthly to yearly and get the difference back?",
+      "answer": "Yes. Switching plans starts the new billing period at its own price, and the unused full months of the old one are refunded on request through the contact page."
+    },
+    {
+      "question": "Who processes the payment and the refund?",
+      "answer": "Payments run through Stripe. Refunds are issued through Stripe to the card or method you paid with; the amount normally reappears within a few business days, depending on your bank."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    }
+  }
+}

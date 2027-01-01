@@ -1,0 +1,237 @@
+{
+  "title": "Reverb Remover Pricing & Plans",
+  "description": "See what’s included in Reverb Remover for free, from local audio processing to full WAV and MP3 downloads.",
+  "h1": "Reverb Remover pricing",
+  "heroText": "Clean a recording and download the full result without a subscription.",
+  "ctas": [
+    {
+      "label": "Remove reverb for free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by your longest file, not by features. Questions about a plan? The [contact form](/contact/) reaches the owner directly.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Files up to 3 minutes · 20 files a month · full WAV or MP3 export · live A/B preview · no account needed."
+        },
+        {
+          "title": "Creator — $7/month",
+          "body": "For a weekly show or regular client deliveries. Files up to 30 minutes · 100 files a month · batch up to 10 files · 20 saved presets · full export."
+        },
+        {
+          "title": "Creator yearly — $70/year",
+          "body": "Same as Creator monthly, billed $70 a year — that is $5.83 a month, 17% below the monthly price."
+        },
+        {
+          "title": "Studio — $15/month",
+          "body": "For heavy schedules and paid client work. Files up to 2 hours · 400 files a month · batch up to 40 files · 100 saved presets · commercial-use terms."
+        },
+        {
+          "title": "Studio yearly — $150/year",
+          "body": "Same as Studio monthly, billed $150 a year — that is $12.50 a month, 17% below the monthly price."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Everything else — the algorithm, the A/B preview, the export formats — is identical on every tier.",
+      "table": {
+        "caption": "Free, Creator and Studio compared",
+        "columns": [
+          "Free",
+          "Creator",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Max file length",
+              "3 minutes",
+              "30 minutes"
+            ],
+            "status": "working",
+            "recordKey": "row-max-file",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Files per month",
+              "20",
+              "100"
+            ],
+            "status": "working",
+            "recordKey": "row-files",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Batch per job",
+              "1 file",
+              "10 files"
+            ],
+            "status": "working",
+            "recordKey": "row-batch",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "—",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "row-presets",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Commercial-use terms",
+              "—",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "row-commercial",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payment and cancellation",
+      "body": "Checkout is hosted and takes card, Apple Pay and Google Pay. Cancel any time in your account settings."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The billing, refund and plan questions buyers actually ask, in plain terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, at any time from your account settings. The plan stays active until the end of the period you have paid for, then simply does not renew. Nothing you exported is ever locked away again."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Eligibility, the process and the timing are set out in the [refund policy](/refund/). If you believe a charge is wrong, contact us through the form with your receipt and we will take it from there."
+    },
+    {
+      "question": "Do I pay tax on top of the price?",
+      "answer": "The hosted checkout shows any tax that applies to your location before you confirm the payment, so the amount you approve is the amount you pay."
+    },
+    {
+      "question": "Do paid plans use a different algorithm?",
+      "answer": "No. Every tier runs the same in-browser dereverb with the same live preview. Paid plans buy longer files, batch work and saved presets — more capacity, not different sound."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Reverb Remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator yearly",
+            "price": "70.00",
+            "priceCurrency": "USD",
+            "description": "per year"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "15.00",
+            "priceCurrency": "USD",
+            "description": "per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "150.00",
+            "priceCurrency": "USD",
+            "description": "per year"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, at any time from your account settings. The plan stays active until the end of the period you have paid for, then simply does not renew."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eligibility, the process and the timing are set out in the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I pay tax on top of the price?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The hosted checkout shows any tax that applies to your location before you confirm the payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do paid plans use a different algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every tier runs the same in-browser dereverb with the same live preview. Paid plans buy longer files, batch work and saved presets."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Reverb Remover",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

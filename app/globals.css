@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+.rr-reading :is(h1,h2,h3,dt,strong){font-family:Gabarito,sans-serif;color:var(--ink);text-wrap:balance}
+.rr-reading h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.07}
+.rr-reading dt{font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.rr-reading dd{margin:0;line-height:1.6}
+.rr-reading p,.rr-reading dd{text-wrap:pretty;max-width:80ch}
+.rr-reading a{text-decoration:underline;text-underline-offset:4px;color:var(--accent-strong)}
+.rr-reading a:hover{color:var(--ink)}
+.rr-reading .rr-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.rr-reading .rr-actions a:first-child,.rr-send{display:inline-flex;justify-content:center;align-items:center;background:var(--accent);color:white;padding:.8rem 1.3rem;min-height:48px;font-weight:700;border:0;border-radius:var(--radius-control);text-decoration:none;cursor:pointer}
+.rr-reading .rr-actions a:first-child:hover,.rr-send:hover{background:var(--accent-strong)}
+.rr-reading .rr-actions a:first-child:active,.rr-send:active{background:var(--ink)}
+.rr-send:disabled{background:var(--text-muted);cursor:wait}
+.rr-message,.rr-free{width:min(100%,42rem);margin-inline:auto;display:grid;gap:1rem;padding:clamp(1rem,3vw,2rem);background:var(--surface);border-radius:var(--radius)}
+.rr-free{background:var(--ink);color:white}.rr-free strong{font-size:3rem;color:white}
+.rr-message label{display:grid;gap:.4rem;font-weight:600}
+.rr-message input,.rr-message textarea{width:100%;min-width:0;font:inherit;font-weight:400;border-radius:var(--radius-control);padding:.65rem;min-height:46px;border:2px solid var(--text-muted);background:white;color:var(--text)}
+.rr-message :is(input,textarea):hover{border-color:var(--accent)}.rr-reading :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.rr-reading table{width:100%;min-width:38rem;text-align:left;background:var(--surface);font-variant-numeric:tabular-nums}
+.rr-reading :is(th,td,caption){text-align:left;padding:1rem}.rr-reading thead{background:var(--ink);color:white}.rr-reading tr:nth-child(even){background:var(--background)}

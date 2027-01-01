@@ -1,0 +1,47 @@
+{
+  "title": "Terms of Service",
+  "description": "The terms for using Reverb Remover: acceptable use, the warranty boundary, liability, subscription cancellation, and who runs this independent site.",
+  "h1": "Terms of service",
+  "heroText": "By using this site you agree to these terms. They are short on purpose: the tool is small, and so are the promises it can honestly make.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "Process only audio you have the rights to work with, and do not use the site for unlawful purposes. Exported files are yours to use as your rights in the source material allow; plan entitlements are described on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "warranty",
+      "title": "No guarantee of results",
+      "body": "The tool processes your audio with a best-effort algorithm and is provided as is. We do not promise that any specific recording will reach a specific level of clarity, and we do not promise uninterrupted availability."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, this site is not liable for indirect or consequential loss arising from use of the tool. Keep your own backup of any recording before processing it."
+    },
+    {
+      "id": "termination",
+      "title": "Ending a subscription",
+      "body": "You can cancel a paid plan at any time in your account settings; the plan runs to the end of the paid period and then does not renew. Refunds follow the [refund policy](/refund/). We may suspend accounts used in breach of these terms."
+    },
+    {
+      "id": "independence",
+      "title": "Who runs this site",
+      "body": "Reverb Remover is an independent site run by its owner. It is not affiliated with, endorsed by or connected to LALAL.AI, Auphonic or any other brand or tool named on this site, and those names are used only to describe the market."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service",
+    "author": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Contact Reverb Remover",
+  "description": "Write to Reverb Remover about a result that looks wrong, a missing feature, a billing question or a privacy request. Every message reaches the owner.",
+  "h1": "Contact Reverb Remover",
+  "heroText": "The message form below goes straight to the owner, who also runs the tool. Write in English or any language you like; a plain description is enough.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these, and each one gets a personal reply.",
+      "items": [
+        {
+          "title": "A result that sounds wrong",
+          "body": "Include the file's length, the strength setting you used and the result you expected. That is what makes the case reproducible on our side."
+        },
+        {
+          "title": "A missing feature or a format",
+          "body": "Say what you tried to do and where you got stuck. Requests shape what gets built next."
+        },
+        {
+          "title": "Billing or account questions",
+          "body": "Mention your plan and roughly when you were charged, or attach the receipt from the payment provider."
+        },
+        {
+          "title": "Privacy and deletion requests",
+          "body": "Ask through the form and the account and its data are deleted on request, as described in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot manually restore audio you never processed here, and we do not offer one-to-one audio-engineering tutoring or edit services. For plan limits and prices, the [pricing page](/pricing/) has the current numbers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Reverb Remover",
+    "author": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Reverb Remover"
+    }
+  }
+}
