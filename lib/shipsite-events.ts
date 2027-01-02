@@ -20,7 +20,27 @@ type Recorded = { name: string; path: string; at: string; props?: Props; kit?: b
 
 const canonical = (name: string) => Object.prototype.hasOwnProperty.call(eventAliases, name) ? eventAliases[name] : name;
 const NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_ONLY = new Set([
+  "checkout_started", "checkout_completed", "checkout_error", "checkout_expired",
+  "payment_failed", "purchase", "refund", "paid_task",
+]);
 const ROUTE = "/api/_site/events";
+
+function productionHost(): boolean {
+  const location = win()?.location;
+  const buildEnv = process.env.NEXT_PUBLIC_BUILD_ENV;
+  return location?.hostname === "reverbremover.online" && !location.port &&
+    (!buildEnv || buildEnv === "production");
+}
+
+function campaignLabel(key: string, value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  if (key === "utm_content") return /^bl_[0-9a-f]{8}-[0-9a-f]{3}$/.test(value);
+  if (!/^(utm_source|utm_medium|utm_campaign)$/.test(key) ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(value)) return false;
+  // Reject opaque identifiers even when their characters fit a plain label.
+  return !/^(?:[0-9]{8,}|[0-9a-f]{16,}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|(?:user|uid|visitor|session|customer|account)[_.-]?(?:id[_.-]?)?[0-9]+)$/i.test(value);
+}
 /** The same step of the same attempt on the same page within this long is one step. */
 const REPEAT_MS = 1_000;
 /** How long the kit waits for the site's own helper to report a step it saw, before it reports it itself. */
@@ -56,6 +76,8 @@ export function allowMeasurement(allowed = true): void {
   }
   w.__shipsitePageViews = 0;
   delete w.__shipsiteViewPath;
+  // Direct calls from a consent control must update the static loader too.
+  w.dispatchEvent?.(new Event("shipsite:measurement-change"));
   if (mayReport()) { pageView(); exampleReady(); }
   // Refresh on withdrawal too. Remove the old reference even when there is no link on screen.
   w.__shipsiteFunnel?.refresh?.();
@@ -274,15 +296,19 @@ watchOwnReports();
 /** Report one event: the in-page record, every analytics platform the page loads (production), and the site's own record. */
 export function track(name: string, props: Readonly<Record<string, unknown>> = {}, options: { kit?: boolean; path?: string; transition?: boolean } = {}): void {
   const w = win();
-  if (!w || !NAME.test(name)) return;
+  if (!w || !mayReport() || !NAME.test(name)) return;
   name = canonical(name);
+  if (SERVER_ONLY.has(name)) return;
   if (name === "cta_click") for (const send of pending) send();
-  const path = options.path || w.location.pathname || "/";
+  const requestedPath = options.path || w.location.pathname || "/";
+  const path = /^\/(?!\/)[a-z0-9/-]*$/i.test(requestedPath) ? requestedPath : "/";
   if (name.startsWith("sample_share_") && (!mayLink() || !visitId())) return;
   // Older helpers pass untyped records. Filter before recording or forwarding.
   const body: Props = {};
   for (const [field, value] of Object.entries(props ?? {})) {
-    if (field === "__proto__" || field === "site_version_id") continue;
+    if (field === "__proto__" || /^(?:site_?version_?id|site_?commit_?sha|commit_?sha|build_?id|user_?id|visitor_?id|client_?id|email|url|href|query|search)$/i.test(field)) continue;
+    if (/^utm_/i.test(field) && (name !== "page_view" || !options.kit || props.entrance !== true || !campaignLabel(field, value))) continue;
+    if (typeof value === "string" && /(?:[?#@]|:\/\/)/.test(value)) continue;
     if (typeof value === "string" || typeof value === "boolean" ||
         (typeof value === "number" && Number.isFinite(value))) body[field] = value;
   }
@@ -295,7 +321,8 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   } else if (/^(?:task_|cta_click$|paywall_shown$|price_view$|export$)/.test(name) && !body.attempt_id) body.attempt_id = attemptId();
   // Mirror the platform exclusion contract. Never forward QA run ids.
   const marked = (v: unknown) => v === 1 || v === true || (typeof v === "string" && /^(1|true)$/i.test(v.trim()));
-  if (automated() || [body.self_test, body.own_or_test, body.ownOrTest, body.is_test, body.qa_probe].some(marked)
+  const production = productionHost();
+  if (!production || automated() || [body.self_test, body.own_or_test, body.ownOrTest, body.is_test, body.qa_probe].some(marked)
     || marked(body.probe) || marked(body.synthetic) || marked(body.test)
     || body.livemode === false || body.livemode === 0 || /^(false|0)$/i.test(String(body.livemode).trim())
     || /^(test|sandbox)$/i.test(String(body.mode).trim()) || /^(probe|smoke|deploy_probe)_/i.test(name)
@@ -303,6 +330,18 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   else delete body.probe;
   delete body.test_run_id;
   delete body.testRunId;
+  if (name === "page_view") {
+    // Only the watcher establishes an entrance. Never serialize an arbitrary
+    // caller's page metadata, URL, campaign claims or visitor attributes.
+    const entrance = options.kit && body.entrance === true;
+    for (const field of Object.keys(body)) {
+      if (field === "probe") continue;
+      if (entrance && (field === "entrance" || campaignLabel(field, body[field]))) continue;
+      if (entrance && field === "referrer" && typeof body[field] === "string" &&
+          /^(?=.{1,100}$)(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}$/i.test(body[field] as string)) continue;
+      delete body[field];
+    }
+  }
   if (firstPartyOnly) {
     for (const field of Object.keys(body)) if (/^(referrer|referer|source|utm_.*)$/i.test(field)) delete body[field];
   }
@@ -335,10 +374,10 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   if (!options.kit && mayReport()) sentBySite(name, path, now, body);
   (w.__shipsiteEvents ||= []).push({ name, path, at: new Date(now).toISOString(), props: body, ...(options.kit ? { kit: true } : {}) } satisfies Recorded);
   if (!mayReport()) return;
-  if (firstPartyOnly && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && body.probe) return;
+  if (firstPartyOnly && production && body.probe) return;
   // The production loaders own vendor page views. Sending another GA4
   // page_view here doubles automatic views. Forward only custom actions.
-  if (!firstPartyOnly && name !== "page_view" && !name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
+  if (!firstPartyOnly && name !== "page_view" && !name.startsWith("sample_share_") && production && !body.probe) {
     try { w.gtag?.("event", name, body); } catch { /* a vendor's failure is never the page's */ }
     try { w.plausible?.(name, { props: body }); } catch { /* idem */ }
     try { w.clarity?.("event", name); w.clarity?.("set", "funnel_step", name); } catch { /* idem */ }
@@ -349,24 +388,27 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   const ref = sid && w.__shipsiteFunnel?.ref;
   const firstParty: Props = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
     ? { ...body, ref } : body;
-  // Capture the build that rendered this page, including an old tab after a release.
-  // Only the site's own endpoint receives this marker. It is never a visit id.
-  // A cached HTML document and its scripts can come from different releases.
-  // Keep the event unassigned if two sources disagree, even on duplicate tags.
-  const versions = new Set<unknown>();
+  // Only constants embedded by the deployment build can supply attribution.
+  // A conflicting HTML stamp can veto a stale bundle, never supply a version.
+  let version: string | undefined;
+  let commit: string | undefined;
   try {
-    const build = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID;
-    if (build) versions.add(build);
-  } catch { /* static bundles without process */ }
+    version = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID;
+    commit = process.env.NEXT_PUBLIC_SHIPSITE_COMMIT_SHA;
+  } catch { /* No deployment constants in this static bundle. */ }
   const selector = 'meta[name="shipsite-version"]';
   const markers = w.document?.querySelectorAll?.(selector) ?? [w.document?.querySelector?.(selector)];
-  for (const marker of markers) if (marker?.content) versions.add(marker.content);
-  const version = versions.size === 1 ? versions.values().next().value : undefined;
+  const validVersion = typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version);
+  let conflict = false;
+  for (const marker of markers) {
+    if (marker?.content && marker.content !== (version || "unversioned")) conflict = true;
+  }
   // Some deployed Workers take the first 12 properties before validating them.
   // Put attribution and exclusion fields ahead of optional tool details, only
   // after stripping disallowed identifiers and caller-provided versions.
   const tagged: Props = {};
-  if (typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)) tagged.site_version_id = version;
+  if (!conflict && validVersion && version) tagged.site_version_id = version;
+  else if (!conflict && typeof commit === "string" && /^[0-9a-f]{40}$/.test(commit)) tagged.site_commit_sha = commit;
   for (const field of ["probe", "entrance", "attempt_id", "ref", "retry", "sample", "demo", "source", "offer_id", "variant", "moment", "plan_id"]) {
     const value = firstParty[field];
     if (value !== undefined) tagged[field] = value;
@@ -384,7 +426,8 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
     // A keepalive fetch whose answer is never read stays open, and the page never goes idle: its body is cancelled.
     w.fetch(ROUTE, { method: "POST", body: payload, keepalive: true, headers: { "content-type": "application/json" } })
       .then((response: Response) => response.body?.cancel()).catch((): undefined => undefined);
-  } finally {
+  } catch { /* An unavailable transport must not interrupt the page or tag loader. */ }
+  finally {
     kitSending = false;
   }
 }
@@ -457,8 +500,7 @@ export function pageView(): void {
     for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
       if (key !== "utm_source" && !props.utm_source) break;
       const [tag, duplicate] = query.getAll(key);
-      if (!tag || duplicate != null || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(tag)) continue;
-      if (key === "utm_content" && !/^bl_[0-9a-f]{8}-[0-9a-f]{3}$/.test(tag)) continue;
+      if (duplicate != null || !campaignLabel(key, tag)) continue;
       props[key] = tag.toLowerCase();
     }
   }
